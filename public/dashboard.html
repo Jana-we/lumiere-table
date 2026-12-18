@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard · Lumière Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}</style>
+</head><body>
+<nav><a class="l" href="admin.html">Leads</a><a class="l" href="products.html">Products</a><a class="l on" href="dashboard.html">Dashboard</a><a class="logo" href="index.html">Lumière Table</a><a class="l" href="index.html">View site</a></nav>
+<section style="max-width:1300px;padding-bottom:1rem">
+<h2>Dashboard</h2>
+<div id="login"><div style="max-width:420px;margin:2rem auto;display:grid;gap:1rem">
+<input id="key" type="password" placeholder="Admin key" autocomplete="current-password">
+<button class="btn" id="go" style="color:var(--sage)">Open dashboard</button>
+<p id="msg" style="text-align:center"></p>
+<p class="sub" style="font-size:.95rem;margin:0">The key is printed in the terminal when the server starts, and shown only once, when it is created.</p></div></div>
+<div id="dash" hidden>
+<p class="sub">Best-selling products, customer ages, events and your lead pipeline, built from the Excel dataset.</p>
+<p style="text-align:center;margin-bottom:1.5rem"><button class="btn" id="out" style="color:var(--sage)">Log out</button></p>
+<iframe id="frame" title="Analytics dashboard" style="width:100%;height:calc(100vh - 140px);min-height:760px;border:1px solid var(--mist);border-radius:18px;background:#fff9"></iframe>
+<p class="sub" style="margin-top:1rem;font-size:.95rem">Dashboard not showing? It starts together with the website (<b>node server.js</b>) and needs Python and Streamlit installed.</p>
+</div>
+</section>
+<script src="loader.js"></script><script src="dashboard.js"></script></body></html>

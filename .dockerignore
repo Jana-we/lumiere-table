@@ -1,0 +1,30 @@
+# Never put these inside the container image (the **/ prefix means "in any folder")
+**/.env
+**/.env.*
+!.env.example
+data/
+certs/
+**/*.pem
+**/*.key
+**/*.jws
+**/*.db
+**/*.db-wal
+**/*.db-shm
+public/img/uploads/
+
+# Installed on the server instead / not needed there
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+.venv/
+venv/
+.git/
+.vs/
+.vscode/
+.idea/
+**/*.log
+**/Thumbs.db
+**/.DS_Store
+Dockerfile
+.dockerignore
+render.yaml

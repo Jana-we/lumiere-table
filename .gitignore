@@ -1,0 +1,30 @@
+# secrets & local settings (add them on the hosting platform, never to GitHub)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jws
+
+# live data: database, backups, uploaded photos (kept outside GitHub)
+data/
+*.db
+*.db-wal
+*.db-shm
+public/img/uploads/
+certs/
+
+# installed packages & caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / system files
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log

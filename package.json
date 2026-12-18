@@ -1,0 +1,6 @@
+{
+  "name": "lumiere-table",
+  "version": "1.0.0",
+  "scripts": { "start": "node server.js", "make-cert": "node make-cert.js", "test-ai": "node test-ai.js" },
+  "dependencies": { "nodemailer": "^6.9.0", "selfsigned": "^2.4.1" }
+}

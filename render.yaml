@@ -1,0 +1,33 @@
+# Render Blueprint: creates the Lumière Table web service on the FREE plan.
+# Values marked "sync: false" are secrets: Render asks for them once, in its own dashboard, when the Blueprint is created.
+# They are never written in this file or in GitHub. (Later changes: Render dashboard > the service > Environment.)
+services:
+  - type: web
+    name: lumiere-table
+    runtime: docker
+    plan: free
+    region: frankfurt            # closest free region to the Middle East / Europe; cannot be changed later
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/products
+    autoDeploy: true             # every push to the code repository redeploys the site
+    envVars:
+      # admin
+      - key: ADMIN_KEY           # the key you type on admin.html (24+ characters)
+        sync: false
+      - key: JWS_SECRET          # the exact content of data/jws-secret.key on your computer
+        sync: false
+      # database copy in the private GitHub data repository (cloudsync.js)
+      - key: GITHUB_DATA_REPO    # owner/name, e.g. your-account/lumiere-data
+        sync: false
+      - key: GITHUB_DATA_TOKEN   # fine-grained token: that repository only, Contents read & write
+        sync: false
+      # email through Google Apps Script (deploy/mail-relay.gs)
+      - key: MAIL_RELAY_URL      # the Web app URL, ends with /exec
+        sync: false
+      - key: MAIL_RELAY_SECRET   # same text as RELAY_SECRET in the Apps Script settings
+        sync: false
+      - key: ALERT_EMAIL         # where low-stock alerts go (leave empty = the shop's Gmail)
+        sync: false
+      # optional: AI shopping assistant (without it the built-in assistant works)
+      - key: GEMINI_API_KEY
+        sync: false

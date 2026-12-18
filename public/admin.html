@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin · Lumière Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;background:#fff9;font-size:1rem}
+td select,td input{padding:.3rem .5rem;font-size:.95rem;min-width:120px}
+th,td{padding:.7rem .9rem;border-bottom:1px solid var(--mist);text-align:left;vertical-align:top}
+th{background:var(--rose);color:#fff;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+tr:nth-child(even) td{background:#f4efe6}</style></head><body>
+<nav><a class="l on" href="admin.html">Leads</a><a class="l" href="products.html">Products</a><a class="l" href="dashboard.html">Dashboard</a><a class="logo" href="index.html">Lumière Table</a><a class="l" href="index.html">View site</a></nav>
+<section style="max-width:1300px">
+<h2>Orders</h2>
+<div id="login"><div style="max-width:420px;margin:2rem auto;display:grid;gap:1rem">
+<input id="key" type="password" placeholder="Admin key" autocomplete="current-password">
+<button class="btn" id="go" style="color:var(--sage)">Open dashboard</button>
+<p id="msg" style="text-align:center"></p>
+<p class="sub" style="font-size:.95rem;margin:0">The key is printed in the terminal when the server starts, and shown only once, when it is created.</p></div></div>
+<div id="dash" hidden>
+<div id="banner" class="banner" hidden></div>
+<p style="text-align:center;margin-bottom:1.5rem"><b id="count"></b> &nbsp;
+<button class="btn" id="dl" style="color:var(--sage)">Download Excel</button>
+<button class="btn" id="rf" style="color:var(--sage)">Refresh</button>
+<button class="btn" id="out" style="color:var(--sage)">Log out</button></p>
+<div style="overflow-x:auto"><table id="tbl"></table></div>
+<div class="banner" style="background:#f1ece2;border-color:var(--sand);margin-top:1.5rem"><b>Database &amp; backups</b><br><span id="dbinfo"></span><br>
+<button class="btn" id="bk" style="color:var(--sage);margin-top:.6rem">Back up now</button> <button class="btn" id="bkdl" style="color:var(--sage);margin-top:.6rem">Download a copy</button></div></div>
+</section>
+<script src="loader.js"></script><script src="admin.js"></script></body></html>
