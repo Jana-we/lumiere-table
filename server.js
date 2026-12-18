@@ -1,7 +1,7 @@
 'use strict';
 // Lumière Table backend.  Run: node server.js   (Node 18+)
 require('./env');                                               // loads .env
-const http = require('http'), https = require('https'), net = require('net'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), https = require('https'), net = require('net'), fs = require('fs'), path = require('path'), crypto = require('crypto'), zlib = require('zlib');
 const { spawn, execFile } = require('child_process');
 const { sendConfirmation, checkEmail, sendAlert } = require('./mailer');
 const { buildXlsx } = require('./xlsx');
@@ -181,7 +181,20 @@ function proxyHttp(req, res) {
   const headers = { ...req.headers }, c = stripSession(headers.cookie);   // never forward our admin cookie
   if (c) headers.cookie = c; else delete headers.cookie;
   headers['x-lumiere-proxy'] = PROXY_TOKEN;                          // overwrites anything the visitor sent
-  const up = http.request({ host: '127.0.0.1', port: DASH_PORT, path: req.url, method: req.method, headers }, r => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
+  const wantsGzip = /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
+  delete headers['accept-encoding'];                                 // the dashboard always answers uncompressed; we compress below
+  const up = http.request({ host: '127.0.0.1', port: DASH_PORT, path: req.url, method: req.method, headers }, r => {
+    // Compress text files (the dashboard's scripts are several MB) so they cross slow connections 3-4x faster.
+    const h = { ...r.headers }, type = String(h['content-type'] || '');
+    if (wantsGzip && req.method !== 'HEAD' && !h['content-encoding'] && r.statusCode === 200 && /javascript|css|html|json|svg|text\/|wasm/i.test(type)) {
+      delete h['content-length']; h['content-encoding'] = 'gzip'; h.vary = h.vary ? h.vary + ', Accept-Encoding' : 'Accept-Encoding';
+      res.writeHead(r.statusCode, h);
+      const z = zlib.createGzip({ level: 6 });
+      z.on('error', () => res.destroy());
+      return r.pipe(z).pipe(res);
+    }
+    res.writeHead(r.statusCode, h); r.pipe(res);
+  });
   up.on('error', () => { if (!res.headersSent) send(res, 502, {error: 'The dashboard is not running.'}); else res.end(); });
   req.pipe(up);
 }
